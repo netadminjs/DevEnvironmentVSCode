@@ -1,0 +1,14 @@
+# Cloudflare Tunnel config
+# You must create a tunnel and place its credentials JSON in this folder.
+# Then set the correct credentials-file path below.
+
+# Example:
+# tunnel: devspace
+# credentials-file: /etc/cloudflared/<TUNNEL-UUID>.json
+
+# Ingress rules
+# Route your public hostname to the code-server container
+ingress:
+  - hostname: devspace.example.com
+    service: http://devspace:8080
+  - service: http_status:404
